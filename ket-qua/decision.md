@@ -1,15 +1,24 @@
-# Quyết định — Nhóm T012
+# Quyết định đánh giá P4 - Nhóm T012
 
-> **Đề xuất tạm từ T2–T3.** Chờ hoàn tất phân loại/sửa nhãn và xác nhận của nhóm trước khi chốt hồ sơ T6.
+**Hold mô hình v2.** Đây là kết luận P4 trên bằng chứng hiện có để nhóm duyệt, chưa phải xác nhận Release hoặc điểm chất lượng nhãn của coach.
 
-| Đối tượng | Quyết định đề xuất | Lý do kèm số liệu | Điều kiện / việc cần làm |
+| Đối tượng | Quyết định | Căn cứ có số | Việc cần làm và người phụ trách |
 | --- | --- | --- | --- |
-| Mô hình v2 | Hold | Recall 5683/6816 → 5438/6816; class 5 mất 210/245 lượt khớp, IDSW 49 → 94 | Khôi dẫn kiểm 40 episode và tách nguyên nhân; Quang đo lại trên cùng giao thức sau xử lý; nhóm thống nhất tiêu chí chấp nhận class 5 và IDSW trước khi xem lại Release |
-| Bộ nhãn 5 sequence | Hold để xác minh | Đã có 40 mã triage tạm và fixes.csv 30 thao tác từ P3/main; định dạng và thứ tự sửa đã kiểm đạt, căn cứ LiDAR do P3 báo cáo; chưa có bản triage cuối hoặc điểm chất lượng nhãn coach trả | Giang/P3 cùng nhóm rà căn cứ LiDAR của bản 30 thao tác đã bàn giao, tổng hợp căn cứ vào báo cáo và nộp đúng một lần theo mốc coach |
+| Mô hình v2 | Hold | Recall 5683/6816 còn 5438/6816. Class 5 mất 210/245 lượt khớp, IDSW 49 lên 94. Hai episode P4: v1 khớp 7/7 frame lỗi, v2 0/7 | Đội mô hình kiểm detector, tracker và lọc score class 5. Quang/P1 tái đo trên cùng nhãn, cùng giao thức |
+| Bản sửa nhãn 30 thao tác | Hold để xác nhận chất lượng | 30/30 dòng qua kiểm HTML. Xóa 45 hộp, gồm 44 hộp 0 điểm và 1 hộp 1 điểm. TP giữ nguyên sau áp thử, khoảng cách recall còn 3,62 điểm | Giang/P3 đối chiếu lại căn cứ từng nhóm sửa, đặc biệt dòng 2. Xác minh 36 frame chịu set_size so với mô tả 26 trong báo cáo P3. Coach xác nhận chất lượng theo quy trình của lớp |
+| Phân loại mẫu T012 | Hold bản chốt nguyên nhân | Đủ 40 mục có số. P4 đã rà 8 mục và phản biện 5 mục của phần Thường. Còn 2 mã P4 khác P2 | Khôi/P2 dẫn xử lý hai bất đồng, ghi giả thuyết còn lại và phép đo phân biệt. Thường cùng P4 đối chiếu bản phản biện định lượng |
+| Cảm biến / quy trình | Hold quy nguyên nhân | Một số mục mất điểm trong cả cung góc rồi hồi phục. Seq04 gần đứt giảm 7,26 điểm so với 2,09 điểm ngoài cửa sổ | Nhóm kiểm đồng bộ frame, góc quét và nhiều track cùng thời điểm. Cờ gần đứt hoặc 0 điểm riêng lẻ chưa đủ xác nhận PRC/LBL |
 
-## Giới hạn và tiêu chí xem lại
+## Điều kiện xem lại Release
 
-- Chưa khẳng định nhãn là nguyên nhân chính; các lát chỉ cho thấy tương quan và mức suy giảm theo nhóm.
-- Mốc tham chiếu để thảo luận là recall class 5 v1 = 441/522 (84,48%) và IDSW v1 = 49 trên gói hiện tại. Nhóm/coach cần xác nhận tiêu chí chấp nhận, không mặc định hai số này là chuẩn sản phẩm.
-- Sau khi xác minh nguyên nhân, nêu rõ phần nào cần Rework, người phụ trách và phép đo kiểm lại. Chưa chọn Release từ số đo gộp.
-- Chỉ số hiện dùng nhãn đầu vào gói; chưa có điểm chất lượng nhãn coach trả sau sửa.
+1. Khôi tổng hợp đủ 40 episode sau phản biện. Hai bất đồng của P4 có quyết định hoặc nêu rõ trạng thái chưa chắc và phép đo tiếp theo. Không coi đủ mã là đã đúng nguyên nhân.
+2. Giang xác nhận căn cứ LiDAR độc lập với dự đoán v2 cho bản 30 thao tác và giải thích các đếm lệch trong báo cáo. Kết quả áp thử không thay cho điểm chất lượng nhãn chuẩn.
+3. Quang chạy lại v1/v2 trên cùng bộ nhãn đã thống nhất, cùng BEV IoU ≥0,3 và cùng cách đếm IDSW. Dùng nguyên bộ trọng số w1=w2=w3=w4=1, w5=2 khi so chỉ số có trọng số. Không so một bản trước sửa với một bản sau sửa.
+4. **Ngưỡng đề xuất, chờ nhóm/coach duyệt trước khi đo lại:** recall class 5 v2 ≥ v1 và IDSW v2 ≤ v1 trên cùng bộ nhãn đã chốt. V1 hiện tại đạt 441/522 và 49 IDSW trước sửa, 44 IDSW sau áp thử; đây là mốc so sánh của gói lab, không phải chuẩn sản phẩm.
+5. Nếu vẫn suy giảm sau khi kiểm nhãn/cảm biến/quy trình, chuyển phần detector/tracker class 5 đã xác nhận sang Rework, đội mô hình sửa rồi P1 đo lại. Chỉ chọn Release sau khi đạt tiêu chí đã được nhóm duyệt.
+
+## Giới hạn
+
+- Mẫu 40 episode ưu tiên loại lỗi và có thể chồng hộp/frame. Chưa phân bổ 245 lượt suy giảm cho MDL/LBL/SNS/PRC bằng tỉ lệ trong mẫu.
+- Phản biện P4 dựa trên số đo, điểm BEV mẫu và đối chiếu v1/v2, chưa có nhãn chuẩn hoặc xác nhận trực quan của cả nhóm. Không ghi nhận đã nhận phản hồi Khôi/Thường khi chưa có.
+- Đã áp thử CSV trong bộ nhớ và giữ nguyên tệp fixes.csv do P3 bàn giao. Chưa tạo tag nộp, push hoặc gửi hồ sơ cho coach.
